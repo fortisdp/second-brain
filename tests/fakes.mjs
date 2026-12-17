@@ -90,7 +90,7 @@ export function installFetch({ claude, supadata, page } = {}) {
 export function makeEnv(extra = {}) {
   return {
     TELEGRAM_TOKEN: "TEST", WEBHOOK_SECRET: "s3cret", ALLOWED_USER_IDS: "42", ANTHROPIC_API_KEY: "sk-test",
-    SUPADATA_API_KEY: "sd-test", MODEL: "claude-opus-5-5", EFFORT: "low",
+    SUPADATA_API_KEY: "sd-test", MODEL: "claude-sonnet-5-5", EFFORT: "low",
     DB: fakeD1(), VECTORS: fakeVectorize(), AI: fakeAI(), JOBS: fakeQueue(), ...extra,
   };
 }

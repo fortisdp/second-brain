@@ -6,7 +6,7 @@ compatibility_date = "2026-12-01"
 compatibility_flags = ["nodejs_compat"]
 
 [vars]
-MODEL = "claude-opus-5-5"
+MODEL = "claude-sonnet-5-5"
 EFFORT = "low"
 MIN_SCORE = "0.45"
 

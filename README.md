@@ -2,7 +2,7 @@
 
 Кидаешь боту ссылку (YouTube, TikTok, Reels, статья), пересылаешь пост или пишешь голосовое — он делает конспект (суть, главное, теги, ресурсы) и запоминает. Пишешь вопрос — отвечает по твоим заметкам со ссылками на них.
 
-**Стек:** Cloudflare Workers (сервер, очередь, база D1, векторная база Vectorize, Whisper и эмбеддинги bge-m3 из Workers AI) + Claude API (конспект и ответы) + Supadata (расшифровка видео по ссылке).
+**Стек:** Cloudflare Workers (сервер, очередь, база D1, векторная база Vectorize, Whisper и эмбеддинги bge-m3 из Workers AI) + Claude API, модель Sonnet 5.5 (конспект и ответы) + Supadata (расшифровка видео по ссылке).
 
 ```
 Telegram → /webhook (Worker) → очередь JOBS → достать текст → Claude: конспект → D1 + Vectorize → карточка в Telegram

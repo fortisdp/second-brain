@@ -88,7 +88,7 @@ export async function answer(env, question, sources) {
 
 async function callClaude(env, params) {
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
-  const request = { model: env.MODEL || "claude-opus-5-5", ...params };
+  const request = { model: env.MODEL || "claude-sonnet-5-5", ...params };
   let res;
   try {
     // fallbacks: если фильтр безопасности ошибочно откажет, API сам повторит запрос на запасной модели.
