@@ -1,0 +1,40 @@
+# Конфиг Cloudflare Worker «второй мозг».
+# Все id ниже Даня вставляет после команд из README (d1 create / vectorize create / queues create).
+name = "second-brain"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+MODEL = "claude-opus-5-5"
+EFFORT = "low"
+MIN_SCORE = "0.45"
+
+# База заметок (SQLite в Cloudflare)
+[[d1_databases]]
+binding = "DB"
+database_name = "second-brain"
+database_id = "ВСТАВЬ_ID_ИЗ_wrangler_d1_create"
+
+# Векторная база для поиска по смыслу
+[[vectorize]]
+binding = "VECTORS"
+index_name = "second-brain"
+
+# Модели Cloudflare: Whisper (расшифровка речи) и bge-m3 (эмбеддинги)
+[ai]
+binding = "AI"
+
+# Очередь: webhook отвечает Telegram мгновенно, долгая работа идёт здесь
+[[queues.producers]]
+binding = "JOBS"
+queue = "second-brain-jobs"
+
+[[queues.consumers]]
+queue = "second-brain-jobs"
+max_batch_size = 1
+max_batch_timeout = 1
+max_retries = 0
+
+[observability]
+enabled = true
